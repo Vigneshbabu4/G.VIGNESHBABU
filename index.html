@@ -287,10 +287,40 @@ main section,.mq{transition:opacity .9s cubic-bezier(.16,1,.3,1) .15s,transform 
 .mi:hover img{transform:scale(1.06)}
 .mi:after{content:attr(data-n);position:absolute;left:14px;bottom:14px;padding:4px 11px;border-radius:999px;font:600 .72rem var(--body);background:rgba(8,11,18,.55);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
-/* LinkedIn CTA & Contact */
-.li{text-align:center;padding:clamp(34px,6vw,64px);border-radius:28px}
+/* LinkedIn & GitHub Activity Stack */
+.act-stack{display:grid;gap:24px}
+.li{text-align:center;padding:clamp(34px,6vw,56px);border-radius:28px}
 .li h2{font-size:clamp(1.6rem,3.5vw,2.4rem);margin-bottom:12px}
 .li p{color:var(--m);margin-bottom:24px}
+
+/* GitHub Rich Preview Card */
+.gh-card{padding:clamp(26px,5vw,44px);border-radius:28px;border-color:color-mix(in srgb,var(--p) 28%,var(--b))}
+.gh-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px}
+.gh-head h2{font-size:clamp(1.55rem,3.2vw,2.2rem);margin-bottom:8px}
+.gh-head p{color:var(--m);max-width:640px;font-size:.98rem}
+.gh-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font:600 .78rem var(--body);color:var(--s);background:color-mix(in srgb,var(--s) 12%,transparent);border:1px solid color-mix(in srgb,var(--s) 35%,transparent);margin-bottom:12px}
+.gh-badge i{width:7px;height:7px;border-radius:50%;background:var(--s)}
+.gh-preview{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:stretch;border-radius:18px;border:1px solid var(--b);background:color-mix(in srgb,var(--bg) 62%,var(--card));overflow:hidden;transition:border-color .35s,transform .35s,box-shadow .35s}
+.gh-preview:hover{border-color:var(--p);transform:translateY(-3px);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--p) 45%,transparent)}
+.gh-av-wrap{position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--p) 25%,var(--card)),color-mix(in srgb,var(--s) 25%,var(--card)))}
+.gh-av-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gh-preview:hover .gh-av-wrap img{transform:scale(1.06)}
+.gh-meta{padding:20px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gh-title-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.gh-title{font:700 1.2rem var(--head);color:var(--t);display:flex;align-items:center;gap:8px}
+.gh-title svg{width:18px;height:18px;color:var(--p);flex-shrink:0}
+.gh-bio{color:var(--m);font-size:.94rem;line-height:1.55}
+.gh-domain{display:inline-flex;align-items:center;gap:8px;font:600 .82rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--s);margin-top:4px}
+.gh-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gh-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font:600 .78rem var(--body);background:color-mix(in srgb,var(--t) 5%,transparent);border:1px solid var(--b);color:var(--t)}
+.gh-pill span{color:var(--m);font-weight:500}
+.gh-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+@media(max-width:640px){
+ .gh-preview{grid-template-columns:1fr}
+ .gh-av-wrap{height:210px}
+}
+
+/* Contact Section */
 .ct{display:grid;gap:40px}
 @media(min-width:900px){.ct{grid-template-columns:.9fr 1.1fr}}
 .ct h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:14px}
@@ -483,10 +513,58 @@ footer{border-top:1px solid var(--b);padding:34px 0}
 <div class="mom" id="mom" aria-label="Photo gallery"><div class="mrow" id="mrow"><div class="mld">Loading moments…</div></div></div>
 </section>
 
-<!-- LinkedIn Banner -->
-<section><div class="wrap">
-  <div class="card li rv"><h2>LinkedIn activity</h2><p>For my latest activities and daily updates, please visit my LinkedIn profile.</p>
-    <a class="btn bp" href="https://www.linkedin.com/in/guthi-vignesh-babu/" target="_blank" rel="noopener">View on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+<!-- LinkedIn & GitHub Activity Section -->
+<section><div class="wrap act-stack">
+  <!-- LinkedIn Banner -->
+  <div class="card li rv">
+    <h2>LinkedIn activity</h2>
+    <p>For my latest activities and daily updates, please visit my LinkedIn profile.</p>
+    <a class="btn bp" href="https://www.linkedin.com/in/guthi-vignesh-babu/" target="_blank" rel="noopener">View on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+
+  <!-- GitHub Account & Open-Source Projects Preview Block -->
+  <div class="card gh-card rv" id="github-profile">
+    <div class="gh-head">
+      <div>
+        <span class="gh-badge"><i></i>Open-Source &amp; Repositories</span>
+        <h2>Explore more projects on GitHub</h2>
+        <p>Dive into my open-source repositories, AI/ML experiments, full-stack applications, and source code directly on my GitHub profile.</p>
+      </div>
+      <a class="btn bp" href="https://github.com/Vigneshbabu4" target="_blank" rel="noopener">Open GitHub Profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+
+    <!-- Direct Rich Link Preview Card -->
+    <a class="gh-preview" href="https://github.com/Vigneshbabu4" target="_blank" rel="noopener" aria-label="Vigneshbabu4 - Overview on GitHub">
+      <div class="gh-av-wrap">
+        <img id="gh-avatar" src="https://avatars.githubusercontent.com/Vigneshbabu4" alt="Vigneshbabu4 GitHub profile picture" loading="lazy" onerror="this.onerror=null;this.src='https://github.com/Vigneshbabu4.png'">
+      </div>
+      <div class="gh-meta">
+        <div class="gh-title-row">
+          <div class="gh-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span id="gh-name">Vigneshbabu4 - Overview</span>
+          </div>
+          <span class="tag" style="margin:0">@Vigneshbabu4</span>
+        </div>
+        <p class="gh-bio" id="gh-bio">Building Intelligent Systems: CSE Student Leverages Java, Python, DBMS, Generative AI, Computer Vision, and Full-Stack Web Technologies to create practical real-world solutions.</p>
+        <div class="gh-domain">
+          <span>github.com/Vigneshbabu4</span>
+          <span>↗</span>
+        </div>
+        <div class="gh-stats" id="gh-stats">
+          <span class="gh-pill"><b id="gh-repos">20+</b> <span>Public Repositories</span></span>
+          <span class="gh-pill"><b>AI &amp; ML</b> <span>Python · Java · Web</span></span>
+          <span class="gh-pill"><b>DIET</b> <span>Vijayawada, India</span></span>
+        </div>
+      </div>
+    </a>
+
+    <div class="gh-actions">
+      <a class="lk" href="https://github.com/Vigneshbabu4?tab=repositories" target="_blank" rel="noopener">Browse all repositories ${ARR}</a>
+      <span style="color:var(--b)">•</span>
+      <a class="lk" href="https://github.com/Vigneshbabu4?tab=stars" target="_blank" rel="noopener">Starred projects ${ARR}</a>
+    </div>
+  </div>
 </div></section>
 
 <!-- Contact Section -->
@@ -597,7 +675,7 @@ $('#flt').onclick=e=>{const k=e.target.dataset.k;if(!k)return;[...$('#flt').chil
 $('#sk').innerHTML=SK.map((s,i)=>`<article class="card rv" style="--i:${i}"><div class="im"><img src="${s.img}" alt="${s.t}" loading="lazy" referrerpolicy="no-referrer"></div><div class="bd"><h3>${s.t}</h3><p style="margin:0">${s.d}</p></div></article>`).join('');
 
 /* Multi-stage image fallback handler */
-document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||i.closest('.pf,.logo'))return;
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||i.closest('.pf,.logo,.gh-av-wrap'))return;
  if(!i._l){const L=[],m=i.src.match(/drive\.google\.com\/thumbnail\?id=([-\w]+)|googleusercontent\.com\/d\/([-\w]+)|drive\.google\.com\/uc\?export=view&id=([-\w]+)/);
   if(m){const id=m[1]||m[2]||m[3];L.push('https://lh3.googleusercontent.com/d/'+id+'=w1600','https://drive.google.com/uc?export=view&id='+id)}
   if(i.dataset.alt)L.push(i.dataset.alt);if(i.dataset.fb)L.push(i.dataset.fb);i._l=L}
@@ -605,6 +683,18 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||i.c
  if(i.closest('.lg')){const c=i.closest('.card'),t=((c&&c.querySelector('h3')||{}).textContent||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();const b=document.createElement('b');b.className='mono';b.textContent=t||'•';i.replaceWith(b);return}
  i.style.opacity=0},true);
 $('#yr').textContent=new Date().getFullYear();
+
+/* Live GitHub Profile Enrichment (fetches live bio & public repo count cleanly with graceful fallback) */
+fetch('https://api.github.com/users/Vigneshbabu4')
+ .then(r=>r.ok?r.json():null)
+ .then(d=>{
+  if(!d)return;
+  if(d.avatar_url)$('#gh-avatar').src=d.avatar_url;
+  if(d.bio)$('#gh-bio').textContent=d.bio;
+  if(typeof d.public_repos==='number')$('#gh-repos').textContent=d.public_repos;
+  if(d.name)$('#gh-name').textContent=`Vigneshbabu4 (${d.name}) - Overview`;
+ })
+ .catch(()=>{});
 
 /* Theme toggle */
 $('#tg').onclick=()=>{const r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';document.body.classList.add('tr');r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}setTimeout(()=>document.body.classList.remove('tr'),600)};
@@ -698,10 +788,6 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
   }catch(e){atmosBed=null}
  }
 
- /* Synthesizes the iconic Dolby Atmos "Unfold" acoustic signature using Web Audio 3D HRTF:
-    1. Theater LFE Sub-Bass Swell & Drop (36Hz -> 65.4Hz)
-    2. 360-degree 3D HRTF Panned Crystalline "Unfolding" Chimes & Air Swishes
-    3. Lush Rich Orchestral/Synth Harmonic Swell (Cadd9 / Fmaj7#11) converging into a theater resolve */
  function startAtmosBed(){
   if(!soundEnabled)return;
   stopAtmosBed();
@@ -709,7 +795,6 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
    const ac=ensureAudio();if(!ac)return;
    const now=ac.currentTime;
 
-   // Master theater dynamics compressor + output gain
    const comp=ac.createDynamicsCompressor();
    comp.threshold.setValueAtTime(-14,now);
    comp.knee.setValueAtTime(18,now);
@@ -727,7 +812,6 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
 
    const nodes=[];
 
-   // 1. Deep Theater LFE Sub-Bass Swell (32Hz -> 65.41Hz C2)
    const sub=ac.createOscillator(),sub2=ac.createOscillator(),subGain=ac.createGain();
    sub.type='sine';
    sub.frequency.setValueAtTime(34,now);
@@ -742,7 +826,6 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
    sub.start(now);sub2.start(now);
    nodes.push(sub,sub2);
 
-   // 2. 3D Overhead Air & "Unfold" Paper/Metallic Whoosh Sweep (HRTF 3D Panner)
    const bufLen=ac.sampleRate*6;
    const noiseBuf=ac.createBuffer(1,bufLen,ac.sampleRate);
    const data=noiseBuf.getChannelData(0);
@@ -769,7 +852,7 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
     p3d.positionX.setValueAtTime(-3.5,now);
     p3d.positionX.linearRampToValueAtTime(3.5,now+2.6);
     p3d.positionX.linearRampToValueAtTime(0,now+4.0);
-    p3d.positionY.setValueAtTime(2.5,now); // Overhead Atmos elevation
+    p3d.positionY.setValueAtTime(2.5,now);
     p3d.positionY.linearRampToValueAtTime(0.2,now+4.0);
     p3d.positionZ.setValueAtTime(-2.0,now);
     p3d.positionZ.linearRampToValueAtTime(1.5,now+4.0);
@@ -781,13 +864,11 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
    noise.start(now);
    nodes.push(noise);
 
-   // 3. Signature "Unfold" Crystalline Bell & Harmonic Swell (C3, G3, B3, D4, E4, G4, B4)
    const unfoldNotes=[130.81,196.00,246.94,293.66,329.63,392.00,493.88,587.33];
    unfoldNotes.forEach((freq,idx)=>{
     const osc=ac.createOscillator(),overtone=ac.createOscillator(),g=ac.createGain();
     osc.type='sine';
     overtone.type='triangle';
-    // Slight detune swell like analog/orchestral strings unfolding into unison
     osc.frequency.setValueAtTime(freq*0.985,now);
     osc.frequency.exponentialRampToValueAtTime(freq,now+3.6);
     overtone.frequency.setValueAtTime(freq*2,now);
@@ -829,11 +910,10 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
    const ac=ensureAudio();if(!ac)return;
    const now=ac.currentTime;
    if(mode==='lock'){
-    // Iconic Dolby Atmos Finale Resolve: Deep LFE Sub-Drop + Lush Radiant Cmaj9 Chord
     const sub=ac.createOscillator(),sg=ac.createGain();
     sub.type='sine';
     sub.frequency.setValueAtTime(98,now);
-    sub.frequency.exponentialRampToValueAtTime(32.70,now+0.85); // Deep C1 theater drop
+    sub.frequency.exponentialRampToValueAtTime(32.70,now+0.85);
     sg.gain.setValueAtTime(0.34,now);
     sg.gain.exponentialRampToValueAtTime(0.0008,now+1.15);
     sub.connect(sg);sg.connect(ac.destination);
@@ -861,7 +941,6 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
      osc.start(t);osc.stop(t+1.4);
     });
    }else if(mode==='shutter'){
-    // Theater Curtain Air-Release & Low Sub Impact
     const boom=ac.createOscillator(),bg=ac.createGain();
     boom.type='sine';
     boom.frequency.setValueAtTime(82,now);
@@ -885,7 +964,6 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
     src.connect(flt);flt.connect(wg);wg.connect(ac.destination);
     src.start(now);
    }else{
-    // 3D Spatial "Unfolding" Crystalline Pluck orbiting around the listener across 20 steps
     const scale=[523.25,587.33,659.25,783.99,987.77,1046.50,1174.66,1318.51];
     const freq=scale[step%scale.length]*(step>12?1.5:1);
     const osc=ac.createOscillator(),g=ac.createGain();
@@ -1108,7 +1186,6 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
   rafId=requestAnimationFrame(render);
  }
 
- // Unlock Web Audio immediately upon any first gesture if browser autoplay policy paused it
  ['pointerdown','keydown','touchstart'].forEach(evt=>{
   window.addEventListener(evt,()=>{
    if(soundEnabled&&audioCtx&&audioCtx.state==='suspended'){
@@ -1165,7 +1242,7 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
    el.style.setProperty('--ry',(x-.5)*max+'deg');el.style.setProperty('--rx',(.5-y)*max+'deg');el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.classList.add('tl')});
   ['pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{el.classList.remove('tl');el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg')}));
  }
- if(!calm){document.querySelectorAll('.card').forEach(c=>tilt(c,c.matches('.feat,.rs')?4:9));
+ if(!calm){document.querySelectorAll('.card').forEach(c=>tilt(c,c.matches('.feat,.rs,.gh-card')?4:9));
   if(fine)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.22)+'px '+((e.clientY-r.top-r.height/2)*.3)+'px'});b.addEventListener('pointerleave',()=>b.style.translate='0 0')})}
  const sp=$('#sp');if(sp)addEventListener('scroll',()=>{sp.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`},{passive:true});
 
